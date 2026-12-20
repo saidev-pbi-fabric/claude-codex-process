@@ -1,26 +1,34 @@
 # Spec to evidence
 
-This repository shows a synthetic sales-order example built from written rules, tests, an independent review and a SQLite implementation. The review found all five rules weak; the suite grew from 5 tests to 20, then to 30 after a second review round, then to 34 with four edge-case tests, then to 38 after a mutation check found four missed breaks. See [how we work](docs/how-we-work.md) or the [process page](docs/how-we-work.html).
+A small, runnable example of spec-driven data work. Five written business rules, tests written before the code, independent reviews, and saved proof at each step. Claude coordinated the work. Codex wrote the code and ran the reviews, each in a separate run.
 
-Run the example with Python from the repository root:
+Result: 38 passing tests, 19 of 20 deliberate code breaks caught by the tests, and three independent reviews that each found real gaps. The data is synthetic, and SQLite stands in for Fabric T-SQL.
+
+Read the story first: [how we work](docs/how-we-work.md) or the [process page](docs/how-we-work.html).
+
+## Run it
+
+Python 3 with the standard library only. From the repository root:
 
 ```text
 python examples/spec-driven-rule/run_tests.py
+python examples/spec-driven-rule/mutation_check.py
 ```
 
-The runner always creates the `evidence/` folder and prints the results. With a label it also saves evidence files. Reusing a label overwrites its files. To save output, pass a label: `python examples/spec-driven-rule/run_tests.py my-run` writes `evidence/my-run-tests.txt` and `evidence/my-run-trace.txt`.
+The first command runs the tests and the rule-to-test trace. The second breaks the code in 20 small ways and checks that the tests notice. Add a label, for example `run_tests.py my-run`, to save the output as `evidence/my-run-tests.txt`. Reusing a label overwrites its files.
 
-- `examples/spec-driven-rule/`: rules, fixtures, tests, review and implementation.
-- `evidence/`: saved test output, traces and notes.
-- `docs/`: process page and diagram.
-- `PLAN-repo-b-v0.md`: project plan.
+## What is here
 
-The rules are approved for this example by delegation (owner decision 1 made, decisions 2 to 6 chosen by Claude on the owner's instruction, 2026-12-20). SQLite stands in for Fabric T-SQL; data is synthetic, with five rules and one owner (reported). Real silver rule IDs, scheduled runs, Fabric deployment and a controlled reconciliation-mismatch test are not covered.
+- `examples/spec-driven-rule/`: the rules, fixtures, tests, reviews and implementation.
+- `evidence/`: saved test runs, traces and notes, one file per step.
+- `reviews/`: whole-repository reviews.
+- `docs/`: the process page and the diagram.
+- `.github/workflows/tests.yml`: runs both commands on Linux and Windows. It has not run yet.
+- `PLAN-repo-b-v0.md`: the plan with a "done when" line per step.
 
-## Mutation check
+## Provenance and limits
 
-`python examples/spec-driven-rule/mutation_check.py` breaks the code in 20 small ways and runs the tests. Current result: 19 killed, 1 accepted survivor (the reconciliation failure branch). The workflow in `.github/workflows/tests.yml` runs both scripts on Linux and Windows after a push; it has not run yet.
-
-## Before publishing
-
-Roles and review independence are reported process, not proven by the commits. Git history still holds original local paths in early evidence files, so rewrite or rebuild history before any push. There is no separate owner sign-off of the final rules text.
+- The rules are approved for this example by delegation: the owner made one decision (zero quantity is rejected) and told Claude to choose the other five, on 2026-12-20. No separate owner sign-off of the final text exists.
+- Who ran each step, and that each review had no builder context, is reported process. The commits show the work, not the sessions.
+- The published history had local user-name paths, a tool receipt ID and a vendor email removed from text files. Test results were not edited. Images were not scanned for text.
+- Not covered: scheduled runs, Fabric deployment, and a controlled reconciliation-mismatch test.

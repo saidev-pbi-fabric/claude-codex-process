@@ -1,6 +1,10 @@
 # How we work
 
-This repository follows a small sales-order example from written rules through tests, an independent review, implementation and saved results. The review found every rule weakly tested. The suite grew from 5 tests to 20 after the first review and to 30 after a second, whole-repository review. All 30 pass in the saved green run. A third round added four edge-case tests that passed at once, so 34 tests pass (saved as round3-tests.txt). They guard against wrong implementations; they did not fix a defect. A mutation check then broke the code on purpose in 20 ways. The first run found 4 breaks the tests missed. Four tests were added (38 tests now), and the second run killed 19 of 20. The one survivor is the reconciliation failure branch, an accepted limit. The rules are approved for this example by delegation: the owner made one decision and told Claude to choose five. [Rules](../examples/spec-driven-rule/specs/RULES.md)
+A small, runnable example of spec-driven data work: five written business rules, tests written before the code, independent reviews, and saved proof at each step. Claude coordinated the work. Codex wrote the code and ran the reviews, each in a separate run. Result: 38 passing tests, 19 of 20 deliberate code breaks caught by the tests, and three independent reviews that each found real gaps. The data is synthetic, and SQLite stands in for Fabric T-SQL. Read the [rules](../examples/spec-driven-rule/specs/RULES.md).
+
+## Timeline of the test count
+
+The review found every rule weakly tested. The suite grew from 5 tests to 20 after the first review and to 30 after a second, whole-repository review. All 30 pass in the saved green run. A third round added four edge-case tests that passed at once, so 34 tests pass (saved as round3-tests.txt). They guard against wrong implementations; they did not fix a defect. A mutation check then broke the code on purpose in 20 ways. The first run found 4 breaks the tests missed. Four tests were added (38 tests now), and the second run killed 19 of 20. The one survivor is the reconciliation failure branch, an accepted limit. The rules are approved for this example by delegation: the owner made one decision and told Claude to choose five.
 
 ## The flow
 
@@ -27,7 +31,7 @@ The test helper left a SQLite file open on Windows, so cleanup failed when the i
 - [01-trace.txt](../evidence/01-trace.txt): original rule-to-test trace.
 - [02-red-hardened.txt](../evidence/02-red-hardened.txt): the hardened run, 20 tests, all red because the loader was missing.
 - [02-trace.txt](../evidence/02-trace.txt): rule-to-test trace for the 20-test stage. The 30-test trace is `round2-green-trace.txt`.
-- [03-frozen-tests.txt](../evidence/03-frozen-tests.txt): diff summary of specs, tests and fixtures after hardening. The full diff is in git (commit `0e75d4a`). It shows one change, the SQLite helper fix: two lines added, one removed.
+- [03-frozen-tests.txt](../evidence/03-frozen-tests.txt): diff summary of specs, tests and fixtures after hardening. The full diff is in git (the Step 3 commit). It shows one change, the SQLite helper fix: two lines added, one removed.
 - [03-green.txt](../evidence/03-green.txt): 20 tests pass.
 - [round2-red-tests.txt](../evidence/round2-red-tests.txt): 30 tests, five assertions fail on real gaps.
 - [round2-green-tests.txt](../evidence/round2-green-tests.txt): 30 tests pass.
@@ -40,12 +44,22 @@ The test helper left a SQLite file open on Windows, so cleanup failed when the i
 ## Described only
 
 - Owner approval of the rules was by delegation. No separate sign-off of the final text exists.
-- From the latest review (`reviews/05-round2-review.md`) the edge-case tests are now added. Still open: a history clean-up before any publishing.
+- From the latest review (`reviews/05-round2-review.md`) the edge-case tests are now added. No item from that review is open. The test workflow has not run yet.
 - The Linux and Windows test workflow (`.github/workflows/tests.yml`) has not run yet. It runs after a push.
 - Who ran each step, and that each review had no builder context, is reported process. Git shows the commits, not the sessions.
-- Local user-name paths in saved output were replaced with a placeholder after review. Test results were not edited. Once, a rerun overwrote the hardened red file; it was restored from git. Git history still holds the original paths: rewrite it before any publishing.
+- Local user-name paths in saved output were replaced with a placeholder after review. Test results were not edited. Once, a rerun overwrote the hardened red file; it was restored from git.
 - Scheduled runs and Fabric deployment are not shown.
+
+## Glossary
+
+- **Rule ID**: a label such as RULE-003 that ties a written rule to its tests.
+- **Red run, green run**: a test run that fails because the code is missing (red), then one that passes (green).
+- **Independent review**: a separate run that reads only the spec and the tests and tries to find a wrong implementation that still passes.
+- **Mutation check**: a script that breaks the code on purpose and checks that at least one test fails for each break.
+- **Superseded row**: an older copy of a repeated order. It is counted, but it is not an error.
+- **Reconciliation**: the check that input rows equal loaded plus rejected plus superseded rows.
+- **Delegation**: the owner told Claude to choose a decision. It is recorded as such, not as a sign-off.
 
 ## Limits
 
-The data is synthetic. SQLite stands in for Fabric T-SQL. The example has five rules and one owner (reported). Real silver rule IDs, scheduled runs and Fabric deployment are not covered.
+The data is synthetic. SQLite stands in for Fabric T-SQL. The example has five rules and one owner. Real silver rule IDs, scheduled runs and Fabric deployment are not covered.
