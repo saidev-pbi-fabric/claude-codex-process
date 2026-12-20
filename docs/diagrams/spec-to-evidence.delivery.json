@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "<redacted>",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "C:\\Users\\<user>\\claude-codex-process\\docs\\diagrams\\spec-to-evidence.archify.json",
+  "output": "C:\\Users\\<user>\\claude-codex-process\\docs\\diagrams\\spec-to-evidence.html",
+  "specification": {
+    "sha256": "2d8ac495b0510fe90ab543409eeb687521781d886b56b2cca31ee69042dac18d",
+    "bytes": 1474
+  },
+  "artifact": {
+    "sha256": "727172bd055a1bda7254d2c8e8bfcd3e5ba635000c1743157b0b724cdab9e4e0",
+    "bytes": 937967
+  }
+}

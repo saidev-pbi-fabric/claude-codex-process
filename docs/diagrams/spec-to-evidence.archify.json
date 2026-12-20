@@ -1,0 +1,17 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {"title":"From rules to evidence","locale":"en","quality_profile":"showcase","output":"docs/diagrams/spec-to-evidence.html","legend":{"mode":"hidden"}},
+  "lanes": [{"id":"flow","label":"Process"}],
+  "mainPath": ["rules","red","review","harden","green","evidence","whole"],
+  "nodes": [
+    {"id":"rules","lane":"flow","col":0,"type":"security","label":"Rules and approval","sublabel":"Claude briefs; approval pending"},
+    {"id":"red","lane":"flow","col":0,"type":"backend","label":"Tests first: red","sublabel":"Codex writes; Claude runs"},
+    {"id":"review","lane":"flow","col":0,"type":"backend","label":"Independent review","sublabel":"Codex reviews in a fresh run"},
+    {"id":"harden","lane":"flow","col":0,"type":"backend","label":"Harden tests: red","sublabel":"Codex writes; Claude runs"},
+    {"id":"green","lane":"flow","col":0,"type":"backend","label":"Implement: green","sublabel":"Codex writes; Claude runs and checks"},
+    {"id":"evidence","lane":"flow","col":0,"type":"database","label":"Save evidence","sublabel":"Claude checks and commits"},
+    {"id":"whole","lane":"flow","col":0,"type":"backend","label":"Whole-repo review","sublabel":"Codex reviews; Claude checks (planned)"}
+  ],
+  "edges": [{"from":"rules","to":"red"},{"from":"red","to":"review"},{"from":"review","to":"harden"},{"from":"harden","to":"green"},{"from":"green","to":"evidence"},{"from":"evidence","to":"whole"}]
+}

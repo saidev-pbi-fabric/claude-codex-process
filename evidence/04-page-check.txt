@@ -1,0 +1,4 @@
+Edge Playwright, viewport width 1366
+innerWidth: 1366
+scrollWidth: 1366
+PASS: no page-level horizontal scroll
