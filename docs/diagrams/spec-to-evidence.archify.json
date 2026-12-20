@@ -5,7 +5,7 @@
   "lanes": [{"id":"flow","label":"Process"}],
   "mainPath": ["rules","red","review","harden","green","evidence","whole"],
   "nodes": [
-    {"id":"rules","lane":"flow","col":0,"type":"security","label":"Rules and approval","sublabel":"Claude briefs; approval pending"},
+    {"id":"rules","lane":"flow","col":0,"type":"security","label":"Rules and approval","sublabel":"Claude briefs; owner delegated"},
     {"id":"red","lane":"flow","col":0,"type":"backend","label":"Tests first: red","sublabel":"Codex writes; Claude runs"},
     {"id":"review","lane":"flow","col":0,"type":"backend","label":"Independent review","sublabel":"Codex reviews in a fresh run"},
     {"id":"harden","lane":"flow","col":0,"type":"backend","label":"Harden tests: red","sublabel":"Codex writes; Claude runs"},

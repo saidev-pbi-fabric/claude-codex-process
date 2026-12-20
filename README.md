@@ -15,8 +15,8 @@ The runner always creates the `evidence/` folder and prints the results. With a 
 - `docs/`: process page and diagram.
 - `PLAN-repo-b-v0.md`: project plan.
 
-The rules are draft and have no recorded owner approval. SQLite stands in for Fabric T-SQL; data is synthetic, with five rules and one owner (reported). Real silver rule IDs, scheduled runs, Fabric deployment and a controlled reconciliation-mismatch test are not covered.
+The rules are approved for this example by delegation (owner decision 1 made, decisions 2 to 6 chosen by Claude on the owner's instruction, 2026-12-20). SQLite stands in for Fabric T-SQL; data is synthetic, with five rules and one owner (reported). Real silver rule IDs, scheduled runs, Fabric deployment and a controlled reconciliation-mismatch test are not covered.
 
 ## Before publishing
 
-Roles and review independence are reported process, not proven by the commits. Git history still holds original local paths in early evidence files, so rewrite or rebuild history before any push. Owner approval of the rules is not recorded.
+Roles and review independence are reported process, not proven by the commits. Git history still holds original local paths in early evidence files, so rewrite or rebuild history before any push. There is no separate owner sign-off of the final rules text.

@@ -7,11 +7,11 @@
   "input": "C:\\Users\\<user>\\claude-codex-process\\docs\\diagrams\\spec-to-evidence.archify.json",
   "output": "C:\\Users\\<user>\\claude-codex-process\\docs\\diagrams\\spec-to-evidence.html",
   "specification": {
-    "sha256": "2d8ac495b0510fe90ab543409eeb687521781d886b56b2cca31ee69042dac18d",
-    "bytes": 1474
+    "sha256": "0831d1355ed94a25f0fd2c53f23609e975b30fd63913004c59859db01f856024",
+    "bytes": 1473
   },
   "artifact": {
-    "sha256": "727172bd055a1bda7254d2c8e8bfcd3e5ba635000c1743157b0b724cdab9e4e0",
-    "bytes": 937967
+    "sha256": "c00d0b48218eec0451ee8a2d031cdf1930eaeb3637b68b766abe109f3d7ee674",
+    "bytes": 937963
   }
 }

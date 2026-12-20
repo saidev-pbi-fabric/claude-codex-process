@@ -1,7 +1,7 @@
 # Sales order rules
 
 Purpose: define how a small sales order load treats invalid and repeated rows.
-Status: Draft for owner approval. No approval has been recorded. The owner decisions are in the section below, each with the current default. Decision 1 is made; five are open.
+Status: Approved for this example by delegation on 2026-12-20. The owner made decision 1 and told Claude to choose decisions 2 to 6. No separate owner sign-off of the final text exists. Re-open any decision by editing it here and updating the tests.
 Simplification: this synthetic example uses SQLite as a stand-in for Fabric T-SQL.
 
 Inputs are `orders.csv`, `customers.csv` and `categories.csv`. Order columns are `order_id,customer_id,category,quantity,updated_at`. The output is a SQLite `orders` table with those five columns. The load returns a dictionary with integer `loaded`, `rejected`, `superseded` and `warnings` counts, plus `rejects`, a list of `{order_id, rule, reason}` in input order.
@@ -11,11 +11,11 @@ Inputs are `orders.csv`, `customers.csv` and `categories.csv`. Order columns are
 Each line is a business choice, not a technical one. The current default is what the tests check.
 
 1. **Zero quantity.** Default: rejected (`ZERO_QTY`). The first draft allowed zero. A hardening round changed it to rejected without an owner decision. DECIDED by the owner on 2026-12-20: reject zero. The other five decisions are still open.
-2. **Quantity maximum.** Default: 2147483647, a technical limit of a 32-bit integer. Owner: is there a real business maximum?
-3. **Repeated order, same timestamp.** Default: the last row in the file wins. Owner: is that the right tie-break?
-4. **Unknown category.** Default: load as `Unmapped` and warn. Owner: warn, or reject?
-5. **Reconciliation failure.** Default: the load fails with an error when the counts do not add up. Owner: stop the whole load, or keep the good rows and raise an alert?
-6. **Reject order when a row has several faults.** Default: missing field, invalid timestamp, malformed quantity, negative quantity, zero quantity, unknown customer. A row gets only the first reason.
+2. **Quantity maximum.** Default: 2147483647, a technical limit of a 32-bit integer. DECIDED by delegation on 2026-12-20 (the owner told Claude to choose): keep 2147483647 as an example limit. This example has no real business maximum. A real project would set one with the owner.
+3. **Repeated order, same timestamp.** Default: the last row in the file wins. DECIDED by delegation on 2026-12-20 (the owner told Claude to choose): keep the last row in the file. Reason: file order is the only signal left when timestamps tie.
+4. **Unknown category.** Default: load as `Unmapped` and warn. DECIDED by delegation on 2026-12-20 (the owner told Claude to choose): warn and load as `Unmapped`. Reason: the order still counts while the category list is fixed.
+5. **Reconciliation failure.** Default: the load fails with an error when the counts do not add up. DECIDED by delegation on 2026-12-20 (the owner told Claude to choose): stop the whole load with an error. Reason: wrong totals do more harm than a late load.
+6. **Reject order when a row has several faults.** Default: missing field, invalid timestamp, malformed quantity, negative quantity, zero quantity, unknown customer. A row gets only the first reason. DECIDED by delegation on 2026-12-20 (the owner told Claude to choose): keep this order.
 
 ## Technical conventions (not owner decisions)
 

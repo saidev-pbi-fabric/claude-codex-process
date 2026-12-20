@@ -1,10 +1,10 @@
 # How we work
 
-This repository follows a small sales-order example from written rules through tests, an independent review, implementation and saved results. The review found every rule weakly tested. The suite grew from 5 tests to 20 after the first review and to 30 after a second, whole-repository review. All 30 pass in the saved green run. A third round added four edge-case tests that passed at once, so 34 tests pass (saved as round3-tests.txt). They guard against wrong implementations; they did not fix a defect. The rules are still a draft: owner approval has not been recorded. [Rules](../examples/spec-driven-rule/specs/RULES.md)
+This repository follows a small sales-order example from written rules through tests, an independent review, implementation and saved results. The review found every rule weakly tested. The suite grew from 5 tests to 20 after the first review and to 30 after a second, whole-repository review. All 30 pass in the saved green run. A third round added four edge-case tests that passed at once, so 34 tests pass (saved as round3-tests.txt). They guard against wrong implementations; they did not fix a defect. The rules are approved for this example by delegation: the owner made one decision and told Claude to choose five. [Rules](../examples/spec-driven-rule/specs/RULES.md)
 
 ## The flow
 
-The intended flow is owner-approved rules, tests first and a red run, an independent review, stronger tests and another red run, implementation and a green run, saved evidence, then a whole-repository review. Approval remains outstanding. The hardened red run and the green run are saved as separate files.
+The intended flow is owner-approved rules, tests first and a red run, an independent review, stronger tests and another red run, implementation and a green run, saved evidence, then a whole-repository review. Approval was by delegation, on 2026-12-20. The hardened red run and the green run are saved as separate files.
 
 [Diagram source](diagrams/spec-to-evidence.archify.json)
 
@@ -37,8 +37,8 @@ The test helper left a SQLite file open on Windows, so cleanup failed when the i
 
 ## Described only
 
-- Owner approval is required by the plan but not recorded in the rules.
-- From the latest review (`reviews/05-round2-review.md`) the edge-case tests are now added. Still open: owner approval of the rules and a history clean-up before any publishing.
+- Owner approval of the rules was by delegation. No separate sign-off of the final text exists.
+- From the latest review (`reviews/05-round2-review.md`) the edge-case tests are now added. Still open: a history clean-up before any publishing.
 - Who ran each step, and that each review had no builder context, is reported process. Git shows the commits, not the sessions.
 - Local user-name paths in saved output were replaced with a placeholder after review. Test results were not edited. Once, a rerun overwrote the hardened red file; it was restored from git. Git history still holds the original paths: rewrite it before any publishing.
 - Scheduled runs and Fabric deployment are not shown.
