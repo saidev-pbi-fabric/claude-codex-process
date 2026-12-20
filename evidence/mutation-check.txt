@@ -1,0 +1,22 @@
+BASELINE PASS: all tests pass on unmodified code.
+M01 KILLED: keep the earliest row instead of the latest
+M02 KILLED: tie-break: first row wins instead of last
+M03 KILLED: blank quantity no longer counts as missing
+M04 KILLED: blank timestamp no longer counts as missing
+M05 KILLED: timestamp length check broken
+M06 KILLED: hour 24 accepted
+M07 KILLED: minute or second 60 accepted
+M08 KILLED: tab and newline no longer trimmed
+M09 KILLED: zero quantity gets the wrong reason
+M10 KILLED: quantity maximum moved up by one
+M11 KILLED: length limit on quantity moved
+M12 KILLED: unknown customer reported under the wrong rule
+M13 KILLED: customer check inverted
+M14 KILLED: customer lookup no longer trims tab and newline
+M15 KILLED: warning count inverted
+M16 KILLED: wrong name for unknown categories
+M17 KILLED: superseded count includes kept rows
+M18 KILLED: category lookup no longer trims tab and newline
+M19 KILLED: reconciliation ignores superseded rows
+M20 SURVIVED (accepted limit): reconciliation failure is swallowed; no input can create a reconciliation mismatch, so the failure branch is not exercised by input-level tests
+SUMMARY: 20 mutants, 19 killed, 1 accepted survivors listed, 0 unexplained.

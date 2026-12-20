@@ -50,6 +50,36 @@ class SalesRulesTests(unittest.TestCase):
         self.assertEqual(actual, sorted(expected))
         self.assertEqual(result, {"loaded": len(expected), "rejected": len(rejects), "superseded": superseded, "warnings": warnings, "rejects": list(rejects)})
 
+    def test_RULE_002_hour_boundary(self):
+        self.check_case([order(stamp="2025-01-07T24:00:00Z")], [],
+                        [reject("O7", "RULE-002", "INVALID_TIMESTAMP")])
+        valid = "2025-01-07T23:00:00Z"
+        self.check_case([order(stamp=valid)], [("O7", "C1", "Books", 1, valid)])
+
+    def test_RULE_002_minute_and_second_boundaries(self):
+        for stamp in ("2025-01-07T10:60:00Z", "2025-01-07T10:00:60Z"):
+            with self.subTest(stamp=stamp):
+                self.check_case([order(stamp=stamp)], [],
+                                [reject("O7", "RULE-002", "INVALID_TIMESTAMP")])
+        valid = "2025-01-07T10:59:59Z"
+        self.check_case([order(stamp=valid)], [("O7", "C1", "Books", 1, valid)])
+
+    def test_RULE_001_RULE_002_order_fields_trim_tabs_and_newlines(self):
+        for whitespace in ("\t", "\n"):
+            for index in range(5):
+                with self.subTest(whitespace=repr(whitespace), index=index):
+                    row = list(order())
+                    row[index] = whitespace + row[index] + whitespace
+                    self.check_case([row], [("O7", "C1", "Books", 1, STAMP)])
+
+    def test_RULE_001_eleven_digit_quantities_rejected(self):
+        for quantity in ("99999999999", "21474836480"):
+            with self.subTest(quantity=quantity):
+                self.check_case([order(quantity=quantity)], [],
+                                [reject("O7", "RULE-001", "INVALID_QTY")])
+        self.check_case([order(quantity="2147483647")],
+                        [("O7", "C1", "Books", 2147483647, STAMP)])
+
     def test_RULE_001_leading_zeros_at_maximum(self):
         self.check_case([order(quantity="0002147483647")], [("O7", "C1", "Books", 2147483647, STAMP)])
 

@@ -1,0 +1,24 @@
+# Run the standard-library test and mutation checks on pushes and pull requests.
+# Requires GitHub Actions and Python 3.12; expected output is passing checks on both runners.
+name: Tests
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run tests
+        run: python examples/spec-driven-rule/run_tests.py
+      - name: Run mutation check
+        run: python examples/spec-driven-rule/mutation_check.py

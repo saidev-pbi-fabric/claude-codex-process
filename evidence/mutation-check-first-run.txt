@@ -1,0 +1,3 @@
+Mutation check, first run (transcribed from the console, 34 tests): 20 mutants, 15 killed, 1 accepted survivor (M20), 4 unexplained survivors:
+M06 hour 24 accepted, M07 minute or second 60 accepted, M08 tab and newline no longer trimmed, M11 length limit on quantity moved.
+Fix: four tests added (34 to 38), see mutation-check.txt for the second run (19 killed, 1 accepted survivor, 0 unexplained).
