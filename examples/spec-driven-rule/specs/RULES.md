@@ -10,7 +10,7 @@ Inputs are `orders.csv`, `customers.csv` and `categories.csv`. Order columns are
 
 Each line is a business choice, not a technical one. The current default is what the tests check.
 
-1. **Zero quantity.** Default: rejected (`ZERO_QTY`). The first draft allowed zero. A hardening round changed it to rejected without an owner decision. DECIDED by the owner on 2026-12-20: reject zero. The other five decisions are still open.
+1. **Zero quantity.** Default: rejected (`ZERO_QTY`). The first draft allowed zero. A hardening round changed it to rejected without an owner decision. DECIDED by the owner on 2026-12-20: reject zero. Decisions 2 to 6 were decided by delegation, as shown below.
 2. **Quantity maximum.** Default: 2147483647, a technical limit of a 32-bit integer. DECIDED by delegation on 2026-12-20 (the owner told Claude to choose): keep 2147483647 as an example limit. This example has no real business maximum. A real project would set one with the owner.
 3. **Repeated order, same timestamp.** Default: the last row in the file wins. DECIDED by delegation on 2026-12-20 (the owner told Claude to choose): keep the last row in the file. Reason: file order is the only signal left when timestamps tie.
 4. **Unknown category.** Default: load as `Unmapped` and warn. DECIDED by delegation on 2026-12-20 (the owner told Claude to choose): warn and load as `Unmapped`. Reason: the order still counts while the category list is fixed.
