@@ -10,7 +10,6 @@ The review found every rule weakly tested. The suite grew from 5 tests to 20 aft
 
 The intended flow is owner-approved rules, tests first and a red run, an independent review, stronger tests and another red run, implementation and a green run, saved evidence, then a whole-repository review. Approval was by delegation, on 2026-12-20. The hardened red run and the green run are saved as separate files.
 
-[Diagram source](diagrams/spec-to-evidence.archify.json)
 
 ## Roles
 
