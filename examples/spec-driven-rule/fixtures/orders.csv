@@ -1,0 +1,8 @@
+order_id,customer_id,category,quantity,updated_at
+O1,C1,Books,3,2025-01-01T09:00:00Z
+O2,C1,Books,-2,2025-01-02T10:00:00Z
+O3,C2,Books,1,2025-01-01T10:00:00Z
+O3,C2,Books,4,2025-01-03T10:00:00Z
+O4,C1,Games,2,2025-01-04T10:00:00Z
+O5,C9,Books,1,2025-01-05T10:00:00Z
+O6,C2,Home,0,2025-01-06T10:00:00Z

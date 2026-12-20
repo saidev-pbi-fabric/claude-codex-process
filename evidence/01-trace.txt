@@ -1,0 +1,9 @@
+Rule | Test methods
+-----|-------------
+RULE-001 | test_RULE_001_negative_quantity_is_rejected
+RULE-002 | test_RULE_002_latest_duplicate_is_kept
+RULE-003 | test_RULE_003_unknown_category_is_mapped_and_warned
+RULE-004 | test_RULE_004_unknown_customer_is_rejected
+RULE-005 | test_RULE_005_all_input_rows_are_accounted_for
+PASS: every rule has a test and every named rule is known
+Trace exit code: 0

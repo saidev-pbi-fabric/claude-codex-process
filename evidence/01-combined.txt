@@ -1,0 +1,62 @@
+Expected red: the transformations.load implementation is missing.
+test_RULE_001_negative_quantity_is_rejected (test_rules.SalesRulesTests.test_RULE_001_negative_quantity_is_rejected) ... ERROR
+test_RULE_002_latest_duplicate_is_kept (test_rules.SalesRulesTests.test_RULE_002_latest_duplicate_is_kept) ... ERROR
+test_RULE_003_unknown_category_is_mapped_and_warned (test_rules.SalesRulesTests.test_RULE_003_unknown_category_is_mapped_and_warned) ... ERROR
+test_RULE_004_unknown_customer_is_rejected (test_rules.SalesRulesTests.test_RULE_004_unknown_customer_is_rejected) ... ERROR
+test_RULE_005_all_input_rows_are_accounted_for (test_rules.SalesRulesTests.test_RULE_005_all_input_rows_are_accounted_for) ... ERROR
+
+======================================================================
+ERROR: test_RULE_001_negative_quantity_is_rejected (test_rules.SalesRulesTests.test_RULE_001_negative_quantity_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<user>\claude-codex-process\examples\spec-driven-rule\tests\test_rules.py", line 16, in setUp
+    from transformations.load import run
+ModuleNotFoundError: No module named 'transformations'
+
+======================================================================
+ERROR: test_RULE_002_latest_duplicate_is_kept (test_rules.SalesRulesTests.test_RULE_002_latest_duplicate_is_kept)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<user>\claude-codex-process\examples\spec-driven-rule\tests\test_rules.py", line 16, in setUp
+    from transformations.load import run
+ModuleNotFoundError: No module named 'transformations'
+
+======================================================================
+ERROR: test_RULE_003_unknown_category_is_mapped_and_warned (test_rules.SalesRulesTests.test_RULE_003_unknown_category_is_mapped_and_warned)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<user>\claude-codex-process\examples\spec-driven-rule\tests\test_rules.py", line 16, in setUp
+    from transformations.load import run
+ModuleNotFoundError: No module named 'transformations'
+
+======================================================================
+ERROR: test_RULE_004_unknown_customer_is_rejected (test_rules.SalesRulesTests.test_RULE_004_unknown_customer_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<user>\claude-codex-process\examples\spec-driven-rule\tests\test_rules.py", line 16, in setUp
+    from transformations.load import run
+ModuleNotFoundError: No module named 'transformations'
+
+======================================================================
+ERROR: test_RULE_005_all_input_rows_are_accounted_for (test_rules.SalesRulesTests.test_RULE_005_all_input_rows_are_accounted_for)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<user>\claude-codex-process\examples\spec-driven-rule\tests\test_rules.py", line 16, in setUp
+    from transformations.load import run
+ModuleNotFoundError: No module named 'transformations'
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.004s
+
+FAILED (errors=5)
+Test exit code: 1
+
+Rule | Test methods
+-----|-------------
+RULE-001 | test_RULE_001_negative_quantity_is_rejected
+RULE-002 | test_RULE_002_latest_duplicate_is_kept
+RULE-003 | test_RULE_003_unknown_category_is_mapped_and_warned
+RULE-004 | test_RULE_004_unknown_customer_is_rejected
+RULE-005 | test_RULE_005_all_input_rows_are_accounted_for
+PASS: every rule has a test and every named rule is known
+Trace exit code: 0
