@@ -50,6 +50,21 @@ class SalesRulesTests(unittest.TestCase):
         self.assertEqual(actual, sorted(expected))
         self.assertEqual(result, {"loaded": len(expected), "rejected": len(rejects), "superseded": superseded, "warnings": warnings, "rejects": list(rejects)})
 
+    def test_RULE_001_leading_zeros_at_maximum(self):
+        self.check_case([order(quantity="0002147483647")], [("O7", "C1", "Books", 2147483647, STAMP)])
+
+    def test_RULE_002_valid_and_invalid_leap_days(self):
+        valid = "2024-02-29T10:00:00Z"
+        invalid = "2025-02-29T10:00:00Z"
+        self.check_case([order(stamp=valid)], [("O7", "C1", "Books", 1, valid)])
+        self.check_case([order(stamp=invalid)], [], [reject("O7", "RULE-002", "INVALID_TIMESTAMP")])
+
+    def test_RULE_003_known_unmapped_category_has_no_warning(self):
+        self.check_case([order(category="Unmapped")], [("O7", "C1", "Unmapped", 1, STAMP)], categories=(("Books",), ("Unmapped",)))
+
+    def test_RULE_004_single_order_with_second_lookup_customer(self):
+        self.check_case([order(customer="C2")], [("O7", "C2", "Books", 1, STAMP)], customers=(("C1", "Ada"), ("C2", "Bo")))
+
     def test_RULE_001_negative_O7_counterexample(self):
         self.check_case([order(quantity="-1")], [], [reject("O7", "RULE-001", "NEGATIVE_QTY")])
 

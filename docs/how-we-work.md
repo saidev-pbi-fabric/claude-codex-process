@@ -1,6 +1,6 @@
 # How we work
 
-This repository follows a small sales-order example from written rules through tests, an independent review, implementation and saved results. The review found every rule weakly tested. The suite grew from 5 tests to 20 after the first review and to 30 after a second, whole-repository review. All 30 pass in the saved green run. The rules are still a draft: owner approval has not been recorded. [Rules](../examples/spec-driven-rule/specs/RULES.md)
+This repository follows a small sales-order example from written rules through tests, an independent review, implementation and saved results. The review found every rule weakly tested. The suite grew from 5 tests to 20 after the first review and to 30 after a second, whole-repository review. All 30 pass in the saved green run. A third round added four edge-case tests that passed at once, so 34 tests pass (saved as round3-tests.txt). They guard against wrong implementations; they did not fix a defect. The rules are still a draft: owner approval has not been recorded. [Rules](../examples/spec-driven-rule/specs/RULES.md)
 
 ## The flow
 
@@ -31,13 +31,14 @@ The test helper left a SQLite file open on Windows, so cleanup failed when the i
 - [03-green.txt](../evidence/03-green.txt): 20 tests pass.
 - [round2-red-tests.txt](../evidence/round2-red-tests.txt): 30 tests, five assertions fail on real gaps.
 - [round2-green-tests.txt](../evidence/round2-green-tests.txt): 30 tests pass.
+- [round3-tests.txt](../evidence/round3-tests.txt): 34 tests pass.
 - [03-test-doubts.md](../evidence/03-test-doubts.md): records the helper change and sandbox limit.
 - [04-page-check.txt](../evidence/04-page-check.txt): Edge viewport and page widths.
 
 ## Described only
 
 - Owner approval is required by the plan but not recorded in the rules.
-- The fix list of the latest review (`reviews/05-round2-review.md`) is open: extra edge-case tests, owner approval of the rules, and a history clean-up before any publishing.
+- From the latest review (`reviews/05-round2-review.md`) the edge-case tests are now added. Still open: owner approval of the rules and a history clean-up before any publishing.
 - Who ran each step, and that each review had no builder context, is reported process. Git shows the commits, not the sessions.
 - Local user-name paths in saved output were replaced with a placeholder after review. Test results were not edited. Once, a rerun overwrote the hardened red file; it was restored from git. Git history still holds the original paths: rewrite it before any publishing.
 - Scheduled runs and Fabric deployment are not shown.

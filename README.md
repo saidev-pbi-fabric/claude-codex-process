@@ -1,6 +1,6 @@
 # Spec to evidence
 
-This repository shows a synthetic sales-order example built from written rules, tests, an independent review and a SQLite implementation. The review found all five rules weak; the suite grew from 5 tests to 20, then to 30 after a second review round. See [how we work](docs/how-we-work.md) or the [process page](docs/how-we-work.html).
+This repository shows a synthetic sales-order example built from written rules, tests, an independent review and a SQLite implementation. The review found all five rules weak; the suite grew from 5 tests to 20, then to 30 after a second review round, then to 34 with four edge-case tests. See [how we work](docs/how-we-work.md) or the [process page](docs/how-we-work.html).
 
 Run the example with Python from the repository root:
 
@@ -15,7 +15,7 @@ The runner always creates the `evidence/` folder and prints the results. With a 
 - `docs/`: process page and diagram.
 - `PLAN-repo-b-v0.md`: project plan.
 
-The rules are draft and have no recorded owner approval. SQLite stands in for Fabric T-SQL; data is synthetic, with five rules and one owner (reported). Real silver rule IDs, scheduled runs, Fabric deployment and a final round of edge-case tests are not covered.
+The rules are draft and have no recorded owner approval. SQLite stands in for Fabric T-SQL; data is synthetic, with five rules and one owner (reported). Real silver rule IDs, scheduled runs, Fabric deployment and a controlled reconciliation-mismatch test are not covered.
 
 ## Before publishing
 
