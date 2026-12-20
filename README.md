@@ -1,8 +1,12 @@
 # Spec to evidence
 
+[![Tests](https://github.com/saidev-pbi-fabric/claude-codex-process/actions/workflows/tests.yml/badge.svg)](https://github.com/saidev-pbi-fabric/claude-codex-process/actions/workflows/tests.yml)
+
 A small, runnable example of spec-driven data work. Five written business rules, tests written before the code, independent reviews, and saved proof at each step. Claude coordinated the work. Codex wrote the code and ran the reviews, each in a separate run.
 
 Result: 38 passing tests, 19 of 20 deliberate code breaks caught by the tests, and three independent reviews that each found real gaps. The data is synthetic, and SQLite stands in for Fabric T-SQL.
+
+![From a written rule to saved proof](docs/diagrams/spec-to-evidence.png)
 
 Read the story first: [how we work](docs/how-we-work.md) or the [process page](docs/how-we-work.html).
 
@@ -23,7 +27,7 @@ The first command runs the tests and the rule-to-test trace. The second breaks t
 - `evidence/`: saved test runs, traces and notes, one file per step.
 - `reviews/`: whole-repository reviews.
 - `docs/`: the process page and the diagram.
-- `.github/workflows/tests.yml`: runs both commands on Linux and Windows. It has not run yet.
+- `.github/workflows/tests.yml`: runs both commands on Linux and Windows. The latest run passed on both systems.
 - `PLAN-repo-b-v0.md`: the plan with a "done when" line per step.
 
 ## Provenance and limits
