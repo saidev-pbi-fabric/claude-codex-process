@@ -8,11 +8,15 @@ Run the example with Python from the repository root:
 python examples/spec-driven-rule/run_tests.py
 ```
 
-The runner prints. With a label it also saves evidence files and creates the `evidence/` folder if it is missing. To save output, pass a label: `python examples/spec-driven-rule/run_tests.py my-run` writes `evidence/my-run-tests.txt` and `evidence/my-run-trace.txt`.
+The runner always creates the `evidence/` folder and prints the results. With a label it also saves evidence files. Reusing a label overwrites its files. To save output, pass a label: `python examples/spec-driven-rule/run_tests.py my-run` writes `evidence/my-run-tests.txt` and `evidence/my-run-trace.txt`.
 
 - `examples/spec-driven-rule/`: rules, fixtures, tests, review and implementation.
 - `evidence/`: saved test output, traces and notes.
 - `docs/`: process page and diagram.
 - `PLAN-repo-b-v0.md`: project plan.
 
-The rules are draft and have no recorded owner approval. SQLite stands in for Fabric T-SQL; data is synthetic, with five rules and one engineer. Real silver rule IDs, scheduled runs, Fabric deployment and the planned whole-repository review are not covered.
+The rules are draft and have no recorded owner approval. SQLite stands in for Fabric T-SQL; data is synthetic, with five rules and one owner (reported). Real silver rule IDs, scheduled runs, Fabric deployment and a final round of edge-case tests are not covered.
+
+## Before publishing
+
+Roles and review independence are reported process, not proven by the commits. Git history still holds original local paths in early evidence files, so rewrite or rebuild history before any push. Owner approval of the rules is not recorded.

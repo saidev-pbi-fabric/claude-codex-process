@@ -4,13 +4,13 @@ This repository follows a small sales-order example from written rules through t
 
 ## The flow
 
-The intended flow is owner-approved rules, tests first and a red run, an independent review, stronger tests and another red run, implementation and a green run, saved evidence, then a whole-repository review. Approval and the whole-repository review remain outstanding. The hardened red run and the green run are saved as separate files.
+The intended flow is owner-approved rules, tests first and a red run, an independent review, stronger tests and another red run, implementation and a green run, saved evidence, then a whole-repository review. Approval remains outstanding. The hardened red run and the green run are saved as separate files.
 
 [Diagram source](diagrams/spec-to-evidence.archify.json)
 
 ## Roles
 
-Claude briefs the work, runs and checks results, and makes local commits. Codex writes the example and reviews it in a separate run. A fresh review has no builder context. The whole-repository review is planned, not yet evidenced.
+Claude briefs the work, runs and checks results, and makes local commits. Codex writes the example and reviews it in a separate run. A fresh review has no builder context. Two whole-repository reviews ran: [reviews/04](../reviews/04-whole-repo-review.md) and [reviews/05](../reviews/05-round2-review.md).
 
 ## What the review changed
 
@@ -26,8 +26,8 @@ The test helper left a SQLite file open on Windows, so cleanup failed when the i
 - [01-red.txt](../evidence/01-red.txt): original tests fail because the loader is missing.
 - [01-trace.txt](../evidence/01-trace.txt): original rule-to-test trace.
 - [02-red-hardened.txt](../evidence/02-red-hardened.txt): the hardened run, 20 tests, all red because the loader was missing.
-- [02-trace.txt](../evidence/02-trace.txt): current rule-to-test trace.
-- [03-frozen-tests.txt](../evidence/03-frozen-tests.txt): diff of specs, tests and fixtures after hardening. It shows one change, the SQLite helper fix: two lines added, one removed.
+- [02-trace.txt](../evidence/02-trace.txt): rule-to-test trace for the 20-test stage. The 30-test trace is `round2-green-trace.txt`.
+- [03-frozen-tests.txt](../evidence/03-frozen-tests.txt): diff summary of specs, tests and fixtures after hardening. The full diff is in git (commit `0e75d4a`). It shows one change, the SQLite helper fix: two lines added, one removed.
 - [03-green.txt](../evidence/03-green.txt): 20 tests pass.
 - [round2-red-tests.txt](../evidence/round2-red-tests.txt): 30 tests, five assertions fail on real gaps.
 - [round2-green-tests.txt](../evidence/round2-green-tests.txt): 30 tests pass.
@@ -37,9 +37,11 @@ The test helper left a SQLite file open on Windows, so cleanup failed when the i
 ## Described only
 
 - Owner approval is required by the plan but not recorded in the rules.
-- A fresh whole-repository review and follow-up are planned.
+- The fix list of the latest review (`reviews/05-round2-review.md`) is open: extra edge-case tests, owner approval of the rules, and a history clean-up before any publishing.
+- Who ran each step, and that each review had no builder context, is reported process. Git shows the commits, not the sessions.
+- Local user-name paths in saved output were replaced with a placeholder after review. Test results were not edited. Once, a rerun overwrote the hardened red file; it was restored from git. Git history still holds the original paths: rewrite it before any publishing.
 - Scheduled runs and Fabric deployment are not shown.
 
 ## Limits
 
-The data is synthetic. SQLite stands in for Fabric T-SQL. The example has five rules and one engineer. Real silver rule IDs, scheduled runs and Fabric deployment are not covered.
+The data is synthetic. SQLite stands in for Fabric T-SQL. The example has five rules and one owner (reported). Real silver rule IDs, scheduled runs and Fabric deployment are not covered.
