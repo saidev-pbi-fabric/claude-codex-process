@@ -1,6 +1,6 @@
 # How we work
 
-This repository follows a small sales-order example from written rules through tests, an independent review, implementation and saved results. The review found every rule weakly tested. The suite grew from 5 tests to 20, and the saved green run passes. The rules are still a draft: owner approval has not been recorded. [Rules](../examples/spec-driven-rule/specs/RULES.md)
+This repository follows a small sales-order example from written rules through tests, an independent review, implementation and saved results. The review found every rule weakly tested. The suite grew from 5 tests to 20 after the first review and to 30 after a second, whole-repository review. All 30 pass in the saved green run. The rules are still a draft: owner approval has not been recorded. [Rules](../examples/spec-driven-rule/specs/RULES.md)
 
 ## The flow
 
@@ -14,7 +14,7 @@ Claude briefs the work, runs and checks results, and makes local commits. Codex 
 
 ## What the review changed
 
-The [independent review](../examples/spec-driven-rule/reviews/01-spec-vs-tests.md) marked all five rules weak. It found that a loader returning constant rows and counts could pass the original suite without reading the input. The [review actions](../examples/spec-driven-rule/reviews/02-review-actions.md) map counterexamples to stronger tests. The suite grew from 5 tests to 20; the [trace](../evidence/02-trace.txt) maps each rule to tests.
+The [independent review](../examples/spec-driven-rule/reviews/01-spec-vs-tests.md) marked all five rules weak. It found that a loader returning constant rows and counts could pass the original suite without reading the input. The [review actions](../examples/spec-driven-rule/reviews/02-review-actions.md) map counterexamples to stronger tests. The suite grew from 5 tests to 20, then to 30 after the whole-repository review (rule precedence, a quantity limit, whitespace); the [trace](../evidence/02-trace.txt) maps each rule to tests.
 
 ## A stumble
 
@@ -27,8 +27,10 @@ The test helper left a SQLite file open on Windows, so cleanup failed when the i
 - [01-trace.txt](../evidence/01-trace.txt): original rule-to-test trace.
 - [02-red-hardened.txt](../evidence/02-red-hardened.txt): the hardened run, 20 tests, all red because the loader was missing.
 - [02-trace.txt](../evidence/02-trace.txt): current rule-to-test trace.
-- [03-frozen-tests.txt](../evidence/03-frozen-tests.txt): diff of specs, tests and fixtures after hardening. It shows one 2-line change, the SQLite helper fix.
+- [03-frozen-tests.txt](../evidence/03-frozen-tests.txt): diff of specs, tests and fixtures after hardening. It shows one change, the SQLite helper fix: two lines added, one removed.
 - [03-green.txt](../evidence/03-green.txt): 20 tests pass.
+- [round2-red-tests.txt](../evidence/round2-red-tests.txt): 30 tests, five assertions fail on real gaps.
+- [round2-green-tests.txt](../evidence/round2-green-tests.txt): 30 tests pass.
 - [03-test-doubts.md](../evidence/03-test-doubts.md): records the helper change and sandbox limit.
 - [04-page-check.txt](../evidence/04-page-check.txt): Edge viewport and page widths.
 

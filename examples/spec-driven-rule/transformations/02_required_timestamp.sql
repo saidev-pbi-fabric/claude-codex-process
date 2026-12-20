@@ -1,11 +1,12 @@
--- RULE-001, RULE-002: trim and validate required fields and timestamps; expect one preliminary status per input row.
+-- RULE-001, RULE-002: trim only specified whitespace and validate fields and timestamps.
+-- Requires staged raw_orders; run via load.py; produces one preliminary status per input row.
 CREATE TEMP TABLE prepared AS
 SELECT input_order,
-       trim(coalesce(order_id, ''), char(9)||char(10)||char(11)||char(12)||char(13)||' ') AS order_id,
-       trim(coalesce(customer_id, ''), char(9)||char(10)||char(11)||char(12)||char(13)||' ') AS customer_id,
-       trim(coalesce(category, ''), char(9)||char(10)||char(11)||char(12)||char(13)||' ') AS category,
-       trim(coalesce(quantity, ''), char(9)||char(10)||char(11)||char(12)||char(13)||' ') AS quantity,
-       trim(coalesce(updated_at, ''), char(9)||char(10)||char(11)||char(12)||char(13)||' ') AS updated_at
+       trim(coalesce(order_id, ''), char(9)||char(10)||' ') AS order_id,
+       trim(coalesce(customer_id, ''), char(9)||char(10)||' ') AS customer_id,
+       trim(coalesce(category, ''), char(9)||char(10)||' ') AS category,
+       trim(coalesce(quantity, ''), char(9)||char(10)||' ') AS quantity,
+       trim(coalesce(updated_at, ''), char(9)||char(10)||' ') AS updated_at
 FROM raw_orders;
 CREATE TEMP TABLE preliminary AS
 SELECT *, CASE

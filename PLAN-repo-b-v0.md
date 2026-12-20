@@ -20,7 +20,7 @@ Done when:
 ## Step 3/5: Implementation (green)
 Codex writes `transformations/` (SQL files run by a small loader script) until all tests pass. Tests are not weakened.
 Done when:
-- The full test run passes. Output saved to `evidence/02-green.txt`. Test count before and after is stated.
+- The full test run passes. Output saved to `evidence/03-green.txt`. Test count before and after is stated.
 - The git diff shows no edit to a test file in this step, or each edit has a reason in the commit message.
 
 ## Step 4/5: Process page and diagram

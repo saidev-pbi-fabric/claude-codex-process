@@ -1,6 +1,7 @@
--- RULE-003, RULE-005: load valid rows and reconcile counts; expect mapped categories and one count per input row.
+-- RULE-003, RULE-005: trim only specified category lookup whitespace, then load and reconcile counts.
+-- Requires validated orders and raw_categories; run via load.py; produces mapped categories and load counts.
 CREATE TEMP TABLE loadable AS
-SELECT *, EXISTS (SELECT 1 FROM raw_categories c WHERE trim(coalesce(c.category, ''), char(9)||char(10)||char(11)||char(12)||char(13)||' ') = validated.category) AS known_category
+SELECT *, EXISTS (SELECT 1 FROM raw_categories c WHERE trim(coalesce(c.category, ''), char(9)||char(10)||' ') = validated.category) AS known_category
 FROM validated WHERE reason IS NULL;
 -- Fail instead of silently clamping integers that SQLite cannot represent.
 CREATE TEMP TABLE quantity_range_check (valid INTEGER CHECK (valid = 1));
