@@ -1,6 +1,7 @@
 """Test sales rules. Requires Python and the future loader; run via run_tests.py. Expects passing tests after implementation."""
 import csv
 import sqlite3
+from contextlib import closing
 import sys
 import tempfile
 import unittest
@@ -44,7 +45,7 @@ class SalesRulesTests(unittest.TestCase):
                     writer.writerows(rows)
         db_path = fixture / "output.db"
         result = self.run_loader(fixture, db_path)
-        with sqlite3.connect(db_path) as db:
+        with closing(sqlite3.connect(db_path)) as db:
             actual = db.execute("SELECT order_id, customer_id, category, quantity, updated_at FROM orders ORDER BY order_id").fetchall()
         self.assertEqual(actual, sorted(expected))
         self.assertEqual(result, {"loaded": len(expected), "rejected": len(rejects), "superseded": superseded, "warnings": warnings, "rejects": list(rejects)})

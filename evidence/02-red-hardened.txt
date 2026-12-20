@@ -1,186 +1,26 @@
-test_RULE_001_RULE_002_RULE_003_RULE_004_RULE_005_original_fixture_smoke (test_rules.SalesRulesTests.test_RULE_001_RULE_002_RULE_003_RULE_004_RULE_005_original_fixture_smoke) ... ERROR
-test_RULE_001_malformed_quantity (test_rules.SalesRulesTests.test_RULE_001_malformed_quantity) ... ERROR
-test_RULE_001_missing_fields (test_rules.SalesRulesTests.test_RULE_001_missing_fields) ... ERROR
-test_RULE_001_negative_O7_counterexample (test_rules.SalesRulesTests.test_RULE_001_negative_O7_counterexample) ... ERROR
-test_RULE_001_zero_quantity (test_rules.SalesRulesTests.test_RULE_001_zero_quantity) ... ERROR
-test_RULE_002_RULE_004_order_ids_case_sensitive (test_rules.SalesRulesTests.test_RULE_002_RULE_004_order_ids_case_sensitive) ... ERROR
-test_RULE_002_equal_timestamp_O7_counterexample (test_rules.SalesRulesTests.test_RULE_002_equal_timestamp_O7_counterexample) ... ERROR
-test_RULE_002_invalid_latest_O8_counterexample (test_rules.SalesRulesTests.test_RULE_002_invalid_latest_O8_counterexample) ... ERROR
-test_RULE_002_invalid_timestamp_and_no_date_boundaries (test_rules.SalesRulesTests.test_RULE_002_invalid_timestamp_and_no_date_boundaries) ... ERROR
-test_RULE_002_latest_wins_both_file_orders (test_rules.SalesRulesTests.test_RULE_002_latest_wins_both_file_orders) ... ERROR
-test_RULE_002_three_duplicates (test_rules.SalesRulesTests.test_RULE_002_three_duplicates) ... ERROR
-test_RULE_003_known_categories_case_and_trim (test_rules.SalesRulesTests.test_RULE_003_known_categories_case_and_trim) ... ERROR
-test_RULE_003_multiple_unknown_categories (test_rules.SalesRulesTests.test_RULE_003_multiple_unknown_categories) ... ERROR
-test_RULE_003_unknown_rejected_O7_O8_counterexample (test_rules.SalesRulesTests.test_RULE_003_unknown_rejected_O7_O8_counterexample) ... ERROR
-test_RULE_004_customer_case_sensitive (test_rules.SalesRulesTests.test_RULE_004_customer_case_sensitive) ... ERROR
-test_RULE_004_multiple_unknown_customers (test_rules.SalesRulesTests.test_RULE_004_multiple_unknown_customers) ... ERROR
-test_RULE_004_unknown_customer_O7_counterexample (test_rules.SalesRulesTests.test_RULE_004_unknown_customer_O7_counterexample) ... ERROR
-test_RULE_005_added_valid_O7_counterexample (test_rules.SalesRulesTests.test_RULE_005_added_valid_O7_counterexample) ... ERROR
-test_RULE_005_empty_orders (test_rules.SalesRulesTests.test_RULE_005_empty_orders) ... ERROR
-test_RULE_005_reconciliation_varied_input_size (test_rules.SalesRulesTests.test_RULE_005_reconciliation_varied_input_size) ... ERROR
-
-======================================================================
-ERROR: test_RULE_001_RULE_002_RULE_003_RULE_004_RULE_005_original_fixture_smoke (test_rules.SalesRulesTests.test_RULE_001_RULE_002_RULE_003_RULE_004_RULE_005_original_fixture_smoke)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "C:\Users\<user>\claude-codex-process\examples\spec-driven-rule\tests\test_rules.py", line 25, in setUp
-    from transformations.load import run
-ModuleNotFoundError: No module named 'transformations'
-
-======================================================================
-ERROR: test_RULE_001_malformed_quantity (test_rules.SalesRulesTests.test_RULE_001_malformed_quantity)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "C:\Users\<user>\claude-codex-process\examples\spec-driven-rule\tests\test_rules.py", line 25, in setUp
-    from transformations.load import run
-ModuleNotFoundError: No module named 'transformations'
-
-======================================================================
-ERROR: test_RULE_001_missing_fields (test_rules.SalesRulesTests.test_RULE_001_missing_fields)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "C:\Users\<user>\claude-codex-process\examples\spec-driven-rule\tests\test_rules.py", line 25, in setUp
-    from transformations.load import run
-ModuleNotFoundError: No module named 'transformations'
-
-======================================================================
-ERROR: test_RULE_001_negative_O7_counterexample (test_rules.SalesRulesTests.test_RULE_001_negative_O7_counterexample)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "C:\Users\<user>\claude-codex-process\examples\spec-driven-rule\tests\test_rules.py", line 25, in setUp
-    from transformations.load import run
-ModuleNotFoundError: No module named 'transformations'
-
-======================================================================
-ERROR: test_RULE_001_zero_quantity (test_rules.SalesRulesTests.test_RULE_001_zero_quantity)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "C:\Users\<user>\claude-codex-process\examples\spec-driven-rule\tests\test_rules.py", line 25, in setUp
-    from transformations.load import run
-ModuleNotFoundError: No module named 'transformations'
-
-======================================================================
-ERROR: test_RULE_002_RULE_004_order_ids_case_sensitive (test_rules.SalesRulesTests.test_RULE_002_RULE_004_order_ids_case_sensitive)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "C:\Users\<user>\claude-codex-process\examples\spec-driven-rule\tests\test_rules.py", line 25, in setUp
-    from transformations.load import run
-ModuleNotFoundError: No module named 'transformations'
-
-======================================================================
-ERROR: test_RULE_002_equal_timestamp_O7_counterexample (test_rules.SalesRulesTests.test_RULE_002_equal_timestamp_O7_counterexample)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "C:\Users\<user>\claude-codex-process\examples\spec-driven-rule\tests\test_rules.py", line 25, in setUp
-    from transformations.load import run
-ModuleNotFoundError: No module named 'transformations'
-
-======================================================================
-ERROR: test_RULE_002_invalid_latest_O8_counterexample (test_rules.SalesRulesTests.test_RULE_002_invalid_latest_O8_counterexample)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "C:\Users\<user>\claude-codex-process\examples\spec-driven-rule\tests\test_rules.py", line 25, in setUp
-    from transformations.load import run
-ModuleNotFoundError: No module named 'transformations'
-
-======================================================================
-ERROR: test_RULE_002_invalid_timestamp_and_no_date_boundaries (test_rules.SalesRulesTests.test_RULE_002_invalid_timestamp_and_no_date_boundaries)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "C:\Users\<user>\claude-codex-process\examples\spec-driven-rule\tests\test_rules.py", line 25, in setUp
-    from transformations.load import run
-ModuleNotFoundError: No module named 'transformations'
-
-======================================================================
-ERROR: test_RULE_002_latest_wins_both_file_orders (test_rules.SalesRulesTests.test_RULE_002_latest_wins_both_file_orders)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "C:\Users\<user>\claude-codex-process\examples\spec-driven-rule\tests\test_rules.py", line 25, in setUp
-    from transformations.load import run
-ModuleNotFoundError: No module named 'transformations'
-
-======================================================================
-ERROR: test_RULE_002_three_duplicates (test_rules.SalesRulesTests.test_RULE_002_three_duplicates)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "C:\Users\<user>\claude-codex-process\examples\spec-driven-rule\tests\test_rules.py", line 25, in setUp
-    from transformations.load import run
-ModuleNotFoundError: No module named 'transformations'
-
-======================================================================
-ERROR: test_RULE_003_known_categories_case_and_trim (test_rules.SalesRulesTests.test_RULE_003_known_categories_case_and_trim)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "C:\Users\<user>\claude-codex-process\examples\spec-driven-rule\tests\test_rules.py", line 25, in setUp
-    from transformations.load import run
-ModuleNotFoundError: No module named 'transformations'
-
-======================================================================
-ERROR: test_RULE_003_multiple_unknown_categories (test_rules.SalesRulesTests.test_RULE_003_multiple_unknown_categories)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "C:\Users\<user>\claude-codex-process\examples\spec-driven-rule\tests\test_rules.py", line 25, in setUp
-    from transformations.load import run
-ModuleNotFoundError: No module named 'transformations'
-
-======================================================================
-ERROR: test_RULE_003_unknown_rejected_O7_O8_counterexample (test_rules.SalesRulesTests.test_RULE_003_unknown_rejected_O7_O8_counterexample)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "C:\Users\<user>\claude-codex-process\examples\spec-driven-rule\tests\test_rules.py", line 25, in setUp
-    from transformations.load import run
-ModuleNotFoundError: No module named 'transformations'
-
-======================================================================
-ERROR: test_RULE_004_customer_case_sensitive (test_rules.SalesRulesTests.test_RULE_004_customer_case_sensitive)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "C:\Users\<user>\claude-codex-process\examples\spec-driven-rule\tests\test_rules.py", line 25, in setUp
-    from transformations.load import run
-ModuleNotFoundError: No module named 'transformations'
-
-======================================================================
-ERROR: test_RULE_004_multiple_unknown_customers (test_rules.SalesRulesTests.test_RULE_004_multiple_unknown_customers)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "C:\Users\<user>\claude-codex-process\examples\spec-driven-rule\tests\test_rules.py", line 25, in setUp
-    from transformations.load import run
-ModuleNotFoundError: No module named 'transformations'
-
-======================================================================
-ERROR: test_RULE_004_unknown_customer_O7_counterexample (test_rules.SalesRulesTests.test_RULE_004_unknown_customer_O7_counterexample)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "C:\Users\<user>\claude-codex-process\examples\spec-driven-rule\tests\test_rules.py", line 25, in setUp
-    from transformations.load import run
-ModuleNotFoundError: No module named 'transformations'
-
-======================================================================
-ERROR: test_RULE_005_added_valid_O7_counterexample (test_rules.SalesRulesTests.test_RULE_005_added_valid_O7_counterexample)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "C:\Users\<user>\claude-codex-process\examples\spec-driven-rule\tests\test_rules.py", line 25, in setUp
-    from transformations.load import run
-ModuleNotFoundError: No module named 'transformations'
-
-======================================================================
-ERROR: test_RULE_005_empty_orders (test_rules.SalesRulesTests.test_RULE_005_empty_orders)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "C:\Users\<user>\claude-codex-process\examples\spec-driven-rule\tests\test_rules.py", line 25, in setUp
-    from transformations.load import run
-ModuleNotFoundError: No module named 'transformations'
-
-======================================================================
-ERROR: test_RULE_005_reconciliation_varied_input_size (test_rules.SalesRulesTests.test_RULE_005_reconciliation_varied_input_size)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "C:\Users\<user>\claude-codex-process\examples\spec-driven-rule\tests\test_rules.py", line 25, in setUp
-    from transformations.load import run
-ModuleNotFoundError: No module named 'transformations'
+test_RULE_001_RULE_002_RULE_003_RULE_004_RULE_005_original_fixture_smoke (test_rules.SalesRulesTests.test_RULE_001_RULE_002_RULE_003_RULE_004_RULE_005_original_fixture_smoke) ... ok
+test_RULE_001_malformed_quantity (test_rules.SalesRulesTests.test_RULE_001_malformed_quantity) ... ok
+test_RULE_001_missing_fields (test_rules.SalesRulesTests.test_RULE_001_missing_fields) ... ok
+test_RULE_001_negative_O7_counterexample (test_rules.SalesRulesTests.test_RULE_001_negative_O7_counterexample) ... ok
+test_RULE_001_zero_quantity (test_rules.SalesRulesTests.test_RULE_001_zero_quantity) ... ok
+test_RULE_002_RULE_004_order_ids_case_sensitive (test_rules.SalesRulesTests.test_RULE_002_RULE_004_order_ids_case_sensitive) ... ok
+test_RULE_002_equal_timestamp_O7_counterexample (test_rules.SalesRulesTests.test_RULE_002_equal_timestamp_O7_counterexample) ... ok
+test_RULE_002_invalid_latest_O8_counterexample (test_rules.SalesRulesTests.test_RULE_002_invalid_latest_O8_counterexample) ... ok
+test_RULE_002_invalid_timestamp_and_no_date_boundaries (test_rules.SalesRulesTests.test_RULE_002_invalid_timestamp_and_no_date_boundaries) ... ok
+test_RULE_002_latest_wins_both_file_orders (test_rules.SalesRulesTests.test_RULE_002_latest_wins_both_file_orders) ... ok
+test_RULE_002_three_duplicates (test_rules.SalesRulesTests.test_RULE_002_three_duplicates) ... ok
+test_RULE_003_known_categories_case_and_trim (test_rules.SalesRulesTests.test_RULE_003_known_categories_case_and_trim) ... ok
+test_RULE_003_multiple_unknown_categories (test_rules.SalesRulesTests.test_RULE_003_multiple_unknown_categories) ... ok
+test_RULE_003_unknown_rejected_O7_O8_counterexample (test_rules.SalesRulesTests.test_RULE_003_unknown_rejected_O7_O8_counterexample) ... ok
+test_RULE_004_customer_case_sensitive (test_rules.SalesRulesTests.test_RULE_004_customer_case_sensitive) ... ok
+test_RULE_004_multiple_unknown_customers (test_rules.SalesRulesTests.test_RULE_004_multiple_unknown_customers) ... ok
+test_RULE_004_unknown_customer_O7_counterexample (test_rules.SalesRulesTests.test_RULE_004_unknown_customer_O7_counterexample) ... ok
+test_RULE_005_added_valid_O7_counterexample (test_rules.SalesRulesTests.test_RULE_005_added_valid_O7_counterexample) ... ok
+test_RULE_005_empty_orders (test_rules.SalesRulesTests.test_RULE_005_empty_orders) ... ok
+test_RULE_005_reconciliation_varied_input_size (test_rules.SalesRulesTests.test_RULE_005_reconciliation_varied_input_size) ... ok
 
 ----------------------------------------------------------------------
-Ran 20 tests in 0.012s
+Ran 20 tests in 1.334s
 
-FAILED (errors=20)
-Test exit code: 1
+OK
+Test exit code: 0
