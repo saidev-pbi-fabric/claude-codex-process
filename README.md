@@ -12,7 +12,7 @@
 
 ## The loop
 
-<img src="docs/claude-codex-loop.png" alt="The loop: write the rule, write tests first, write the code, run the tests, fresh review, save the proof" width="360">
+<img src="docs/claude-codex-loop.png" alt="The loop: write the rule, write tests first, write the code, run the tests, fresh review, save the proof">
 
 1. You write a rule in plain words, for example "a quantity of zero is rejected".
 2. Codex writes tests for the rule first. The tests fail, because no code exists yet.
@@ -26,6 +26,18 @@
 - Never let the builder review its own work.
 - Run the tests yourself, on your own machine.
 - Save proof for every step. A claim without a saved file does not count.
+
+## What a rule looks like
+
+The loop starts from a written rule, and the rules decide what the tests check. Each rule in this example has five parts: a statement, why it matters, a severity (stop or warn), the expected behaviour and a worked example. Each rule has an ID, so a test, a review and a saved proof can all point to it.
+
+- `RULE-001`: reject a row with a missing field, a bad quantity, or a quantity of zero or less.
+- `RULE-002`: reject a bad timestamp, and keep only the latest row for a repeated order ID.
+- `RULE-003`: a category outside the list loads as `Unmapped` and gives a warning.
+- `RULE-004`: reject an order from an unknown customer.
+- `RULE-005`: count every input row once: input = loaded + rejected + superseded.
+
+The full text is in [`specs/RULES.md`](examples/spec-driven-rule/specs/RULES.md).
 
 ## The example
 
