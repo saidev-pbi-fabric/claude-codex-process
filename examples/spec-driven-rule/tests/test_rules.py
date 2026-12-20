@@ -129,6 +129,66 @@ class SalesRulesTests(unittest.TestCase):
                 expected = [(row[0], "C1", "Books", 1, STAMP) for row in rows]
                 self.check_case(rows, expected)
 
+    def test_RULE_001_RULE_002_RULE_004_combined_defect_precedence(self):
+        cases = (
+            (order(category='', stamp='bad'), 'RULE-001', 'MISSING_FIELD'),
+            (order(category='', quantity='bad'), 'RULE-001', 'MISSING_FIELD'),
+            (order(category='', quantity='-1'), 'RULE-001', 'MISSING_FIELD'),
+            (order(category='', quantity='0'), 'RULE-001', 'MISSING_FIELD'),
+            (order(category='', customer='C9'), 'RULE-001', 'MISSING_FIELD'),
+            (order(stamp='bad', quantity='bad'), 'RULE-002', 'INVALID_TIMESTAMP'),
+            (order(stamp='bad', quantity='-1'), 'RULE-002', 'INVALID_TIMESTAMP'),
+            (order(stamp='bad', quantity='0'), 'RULE-002', 'INVALID_TIMESTAMP'),
+            (order(stamp='bad', customer='C9'), 'RULE-002', 'INVALID_TIMESTAMP'),
+            (order(quantity='bad', customer='C9'), 'RULE-001', 'INVALID_QTY'),
+            (order(quantity='-1', customer='C9'), 'RULE-001', 'NEGATIVE_QTY'),
+            (order(quantity='0', customer='C9'), 'RULE-001', 'ZERO_QTY'),
+            (order(quantity='2147483648', customer='C9'), 'RULE-001', 'INVALID_QTY'),
+        )
+        for row, rule, reason in cases:
+            with self.subTest(row=row, reason=reason):
+                self.check_case([row], [], [reject('O7', rule, reason)])
+
+    def test_RULE_001_maximum_quantity_loads(self):
+        self.check_case([order(quantity='2147483647')], [('O7', 'C1', 'Books', 2147483647, STAMP)])
+
+    def test_RULE_001_above_maximum_quantity_rejected(self):
+        self.check_case([order(quantity='2147483648')], [], [reject('O7', 'RULE-001', 'INVALID_QTY')])
+
+    def test_RULE_002_invalid_later_duplicate_rejected_older_valid_loads(self):
+        self.check_case([order(), order(stamp='2025-01-09T10:00:00+00:00')],
+                        [('O7', 'C1', 'Books', 1, STAMP)],
+                        [reject('O7', 'RULE-002', 'INVALID_TIMESTAMP')])
+
+    def test_RULE_003_superseded_unknown_category_has_no_warning(self):
+        self.check_case([order(category='Toys'), order(stamp=LATER)],
+                        [('O7', 'C1', 'Books', 1, LATER)], superseded=1)
+
+    def test_RULE_003_padded_category_lookup_matches(self):
+        self.check_case([order(category=' Books ')], [('O7', 'C1', 'Books', 1, STAMP)],
+                        categories=((' \tBooks\n ',),))
+
+    def test_RULE_004_padded_customer_lookup_matches(self):
+        self.check_case([order(customer=' C1 ')], [('O7', 'C1', 'Books', 1, STAMP)],
+                        customers=((' \tC1\n ', 'Ada'),))
+
+    def test_RULE_004_nonbreaking_space_in_customer_is_not_trimmed(self):
+        self.check_case([order(customer='\u00a0C1\u00a0')], [],
+                        [reject('O7', 'RULE-004', 'UNKNOWN_CUSTOMER')])
+
+    def test_RULE_004_other_ascii_whitespace_is_not_trimmed(self):
+        for whitespace in ('\r', '\v', '\f'):
+            with self.subTest(whitespace=repr(whitespace)):
+                self.check_case([order(customer=whitespace + 'C1' + whitespace)], [],
+                                [reject('O7', 'RULE-004', 'UNKNOWN_CUSTOMER')])
+
+    def test_RULE_001_RULE_002_RULE_004_rejects_remain_in_input_order(self):
+        self.check_case([order('O1', customer='C9'), order('O2', stamp='bad'),
+                         order('O3', quantity='0')], [],
+                        [reject('O1', 'RULE-004', 'UNKNOWN_CUSTOMER'),
+                         reject('O2', 'RULE-002', 'INVALID_TIMESTAMP'),
+                         reject('O3', 'RULE-001', 'ZERO_QTY')])
+
 
 if __name__ == "__main__":
     unittest.main()
