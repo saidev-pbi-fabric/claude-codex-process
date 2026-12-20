@@ -1,47 +1,36 @@
 # Sales order rules
 
-Purpose: Define how a small sales order load handles invalid and repeated rows.
-Status: Draft for owner approval. The statements below are written for an owner to approve; no approval has been recorded.
-Simplification: This synthetic example uses SQLite from the Python standard library as a stand-in for Fabric T-SQL.
+Status: Draft for owner approval. No approval has been recorded. SQLite stands in for Fabric T-SQL in this synthetic example.
 
-The input files are `orders.csv`, `customers.csv`, and `categories.csv`. Order fields are `order_id,customer_id,category,quantity,updated_at`. Timestamps use ISO 8601 UTC. Apply duplicate selection first, then validate the selected rows. Each discarded duplicate or rejected selected row counts once as rejected. The output is a SQLite table named `orders` with the same five columns. The result dictionary contains integer counts named `loaded`, `rejected`, and `warnings`. Each loaded row with an unknown category contributes one warning. A rejected row contributes no warning.
+Inputs are `orders.csv`, `customers.csv`, and `categories.csv`. Order columns are `order_id,customer_id,category,quantity,updated_at`. The output is a SQLite `orders` table with those five columns. Quantity is stored as an integer. Input order means CSV record order, excluding the header.
+
+## Decisions for this example (not an owner sign-off)
+
+- Timestamps must be real calendar timestamps in exact `YYYY-MM-DDTHH:MM:SSZ` form. There are no date boundaries beyond this validity check.
+- Order IDs, customer IDs, and categories are case-sensitive. Trim surrounding whitespace from all order fields and lookup values before use.
+- A blank or missing order field rejects the row. A missing order ID is recorded as an empty string in the reject entry.
+- Quantity must contain ASCII digits with an optional leading minus sign and represent a whole number. Zero and negative quantities are rejected.
+- Check required fields and timestamp validity before duplicate selection. Reject such rows individually. Among the remaining rows, select duplicates before checking quantity, customer, or category; do not fall back if the selected row fails validation.
+- Each rejected row has exactly one reason. Apply precedence: missing field (`RULE-001`, `MISSING_FIELD`), invalid timestamp (`RULE-002`, `INVALID_TIMESTAMP`), malformed quantity (`RULE-001`, `INVALID_QTY`), negative quantity (`RULE-001`, `NEGATIVE_QTY`), zero quantity (`RULE-001`, `ZERO_QTY`), unknown customer (`RULE-004`, `UNKNOWN_CUSTOMER`).
+
+Return a dictionary with integer `loaded`, `rejected`, `superseded`, and `warnings` counts, plus `rejects`, a list of `{order_id, rule, reason}` dictionaries in input order. Superseded rows have their own count and are not rejects. Only loaded rows can produce warnings.
 
 ## RULE-001
 
-Statement: Reject an order when its quantity is negative.
-Why it matters: A negative quantity would reduce reported sales units.
-Severity: stop.
-Expected behaviour: Exclude the row from `orders` and add one to `rejected`. Zero is allowed.
-Worked example: `O2,C1,Books,-2,2025-01-02T10:00:00Z` is rejected.
+Reject missing fields, malformed quantities, and quantities of zero or less. A valid quantity is a positive whole number. Record the applicable reason and exclude the row from `orders`.
 
 ## RULE-002
 
-Statement: Keep the latest row for each repeated order ID.
-Why it matters: A repeated order must not be counted twice.
-Severity: stop.
-Expected behaviour: Compare `updated_at`; load the row with the latest timestamp if it passes the other rules and count each older row as rejected. For equal timestamps, keep the last row in the file.
-Worked example: `O3,C2,Books,1,2025-01-01T10:00:00Z` is rejected in favour of `O3,C2,Books,4,2025-01-03T10:00:00Z`.
+Reject an invalid timestamp. For each remaining order ID, select the row with the latest timestamp; on a tie select the last row in the file. Count each other row as `superseded`, even if the selected row is later rejected.
 
 ## RULE-003
 
-Statement: Map a category outside the category list to `Unmapped` and warn.
-Why it matters: The order stays visible while the category list is corrected.
-Severity: warn.
-Expected behaviour: Load the row with category `Unmapped` and add one to `warnings`.
-Worked example: `O4,C1,Games,2,2025-01-04T10:00:00Z` loads with category `Unmapped` and one warning.
+For each loaded row, retain a category found in the category list. Map any other category to `Unmapped` and add one warning. Rejected and superseded rows produce no warnings.
 
 ## RULE-004
 
-Statement: Reject an order whose customer is absent from the customer list.
-Why it matters: Sales must be assigned to a known customer.
-Severity: stop.
-Expected behaviour: Exclude the row from `orders` and add one to `rejected`.
-Worked example: `O5,C9,Books,1,2025-01-05T10:00:00Z` is rejected.
+Reject a selected order whose customer is absent from the customer list, with reason `UNKNOWN_CUSTOMER`.
 
 ## RULE-005
 
-Statement: Account for every input order row as loaded or rejected.
-Why it matters: Missing rows would make the load totals unreliable.
-Severity: stop.
-Expected behaviour: The input order row count equals `loaded` plus `rejected`; warnings do not add to either count. A mismatch means the load has failed.
-Worked example: `O6,C2,Home,0,2025-01-06T10:00:00Z` is one loaded row. Across all seven fixture rows, four load and three are rejected.
+Every input order row is counted exactly once: `input rows = loaded + rejected + superseded`. The loaded count equals the number of rows in `orders`; the rejected count equals the number of reject entries. Warnings are separate from these counts. A mismatch means the load has failed.
