@@ -4,6 +4,8 @@
 
 **Claude drives. Codex writes the code.** This repository shows a simple way to work with both tools on data engineering, with a small example you can run.
 
+The project this process built: [fabric-medallion-dwh-showcase](https://github.com/saidev-pbi-fabric/fabric-medallion-dwh-showcase).
+
 ## The roles
 
 - **Claude** plans the work, splits it into steps, writes a short brief for each step and checks the results.
