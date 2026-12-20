@@ -58,15 +58,9 @@ The first command runs the tests. The second breaks the code in 20 small ways an
 
 - `examples/spec-driven-rule/`: the rules, tests, code and reviews.
 - `evidence/`: saved test runs and notes, one file per step.
-- `reviews/`: reviews of the whole repository.
-- `docs/how-we-work.md`: the long story, step by step.
-- `PLAN-repo-b-v0.md`: the plan, with a "done when" line per step.
 
 ## Limits
 
-- The rules were approved by delegation, not by a separate owner sign-off.
-- Who ran each step is reported process. The commits show the work, not the sessions.
 - Not covered: scheduled runs, Fabric deployment, and a controlled test of a failed reconciliation.
-- Published history had local paths, a tool receipt ID and a vendor email removed from text files. Test results were not edited.
 
 Licensed under MIT.
